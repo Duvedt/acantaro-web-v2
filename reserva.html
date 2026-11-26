@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservar Propiedad | Acantaro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-finca-overlay"></div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-acantaro sticky-top py-2">
+      <div class="container">
+        <a href="index.html" class="navbar-brand d-flex flex-column align-items-center text-decoration-none">
+          <i class="bi bi-house-door-fill brand-logo-icon"></i>
+          <span class="fw-bold text-dark brand-title">Acantaro</span>
+          <span class="text-muted brand-subtitle">Alquiler de fincas vacacionales</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menú de navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav gap-1 gap-lg-2 align-items-lg-center mt-2 mt-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-link-acantaro" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-acantaro active" href="propiedades.html">Propiedades</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-acantaro" href="experiencias.html">Experiencias</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-acantaro" href="pqrs.html">PQRs</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-acantaro" href="nosotros.html">Nosotros</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-acantaro" href="asesoria.html">Asesoría directa</a>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4 py-md-5">
+    <section>
+      <h1 class="h2 fw-bold text-acantaro-green text-center mb-4 mb-md-5">
+        ¡Estás a unos cuantos clics de reservar tu lugar ideal!
+      </h1>
+
+      <div class="row g-4 g-lg-5 align-items-center justify-content-center">
+        <div class="col-12 col-md-4 d-flex justify-content-center">
+          <div class="advisor-ring">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80"
+              alt="Asesor Acantaro"
+            />
+          </div>
+        </div>
+
+        <div class="col-12 col-md-8 col-lg-7">
+          <form action="fin-reserva.html" method="get" class="panel-cream p-4 p-md-5">
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="reservaNombre" class="form-label-acantaro">Nombre completo *</label>
+                <input id="reservaNombre" name="nombre" type="text" class="form-control input-sage" placeholder="Ej: María Fernanda Gómez" required />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="reservaTel" class="form-label-acantaro">Teléfono / WhatsApp *</label>
+                <input id="reservaTel" name="telefono" type="tel" class="form-control input-sage" placeholder="Ej: +57 3001234567" required />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="reservaPago" class="form-label-acantaro">Método de pago</label>
+                <select id="reservaPago" name="pago" class="form-select select-sage">
+                  <option selected value="">Seleccione una opción</option>
+                  <option value="transferencia">Transferencia bancaria / PSE</option>
+                  <option value="nequi-daviplata">Nequi / Daviplata</option>
+                  <option value="tarjeta">Tarjeta de crédito o débito</option>
+                  <option value="efectivo">Acordar con asesor</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="fechaInicio" class="form-label-acantaro">Fecha inicio</label>
+                <input id="fechaInicio" name="fecha_inicio" type="date" class="form-control input-sage" />
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label for="fechaFin" class="form-label-acantaro">Fecha fin</label>
+                <input id="fechaFin" name="fecha_fin" type="date" class="form-control input-sage" />
+              </div>
+
+              <div class="col-12">
+                <label for="reservaNotas" class="form-label-acantaro">Notas o requerimientos especiales</label>
+                <textarea id="reservaNotas" name="notas" rows="3" class="form-control textarea-sage" placeholder="Ej: Necesitamos que sea apta para mascotas y tenga piscina climatizada..."></textarea>
+              </div>
+
+              <div class="col-12 pt-2">
+                <button type="submit" class="btn btn-terracotta w-100">
+                  <i class="bi bi-send-fill me-2"></i> Enviar reserva
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

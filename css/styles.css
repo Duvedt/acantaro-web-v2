@@ -1,0 +1,265 @@
+:root {
+  --acantaro-green: #2F5233;
+  --acantaro-green-dark: #2f4731;
+  --acantaro-sage: #e4ede4;
+  --acantaro-cream: #f8f5f0;
+  --acantaro-terracotta: #c85a17;
+  --acantaro-terracotta-dark: #a8480e;
+  --acantaro-sand: #d8c6b0;
+  --acantaro-text: #2e3b30;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--acantaro-text);
+  background-color: #F8F6F2;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fondo sutil de finca colonial */
+.bg-finca-overlay {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.86)),
+    url("../img/casa_0.png");
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Navbar */
+.navbar-acantaro {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(63, 94, 66, 0.08);
+}
+
+.brand-logo-icon {
+  font-size: 1.75rem;
+  color: #1e1e1e;
+  line-height: 1;
+}
+
+.brand-title {
+  font-size: 0.85rem;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.55rem;
+  line-height: 1.1;
+}
+
+.nav-link-acantaro {
+  color: #2b2b2b !important;
+  font-weight: 500;
+  padding: 0.35rem 0.85rem !important;
+  border-radius: 0.45rem;
+  transition: all 0.2s ease;
+}
+
+.nav-link-acantaro:hover,
+.nav-link-acantaro.active {
+  background-color: var(--acantaro-green) !important;
+  color: #ffffff !important;
+}
+
+/* Tipografía y acentos */
+.text-acantaro-green {
+  color: var(--acantaro-green) !important;
+}
+
+.text-acantaro-terracotta {
+  color: var(--acantaro-terracotta) !important;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+  font-weight: 600;
+  color: var(--acantaro-green);
+  line-height: 1.15;
+}
+
+/* Tarjetas y paneles */
+.panel-cream {
+  background-color: var(--acantaro-cream);
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(63, 94, 66, 0.08);
+}
+
+.panel-sage-card {
+  background-color: var(--acantaro-sage);
+  border-radius: 1rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  border: 6px solid #ffffff;
+}
+
+/* Inputs y selects */
+.form-label-acantaro {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3a473c;
+  margin-bottom: 0.35rem;
+}
+
+.input-sage,
+.select-sage,
+.textarea-sage {
+  background-color: var(--acantaro-sage);
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  color: #3a473c;
+  padding: 0.7rem 0.95rem;
+}
+
+.input-sage:focus,
+.select-sage:focus,
+.textarea-sage:focus {
+  background-color: #dbe7db;
+  border-color: var(--acantaro-green);
+  box-shadow: none;
+  color: #1f2b21;
+}
+
+/* Botones */
+.btn-sand {
+  background-color: var(--acantaro-sand);
+  color: #2e2a25;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.55rem;
+  padding: 0.72rem 1.25rem;
+}
+
+.btn-sand:hover {
+  background-color: #c8b399;
+  color: #1e1b17;
+}
+
+.btn-terracotta {
+  background-color: var(--acantaro-terracotta);
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.55rem;
+  padding: 0.65rem 1.75rem;
+}
+
+.btn-terracotta:hover {
+  background-color: var(--acantaro-terracotta-dark);
+  color: #ffffff;
+}
+
+.btn-acantaro-green {
+  background-color: var(--acantaro-green);
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.55rem;
+  padding: 0.65rem 1.75rem;
+}
+
+.btn-acantaro-green:hover {
+  background-color: var(--acantaro-green-dark);
+  color: #ffffff;
+}
+
+.btn-soft-peach {
+  background-color: #f6dfd3;
+  color: var(--acantaro-terracotta);
+  font-weight: 600;
+  border: none;
+  border-radius: 0.55rem;
+  padding: 0.65rem 1.5rem;
+}
+
+.btn-soft-peach:hover {
+  background-color: #efc9b6;
+  color: var(--acantaro-terracotta-dark);
+}
+
+/* Asesor circular */
+.advisor-ring {
+  width: 280px;
+  height: 280px;
+  max-width: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid var(--acantaro-terracotta);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14);
+}
+
+.advisor-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Tarjetas de experiencias / reseñas */
+.review-card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  padding: 2rem 1.75rem;
+  height: 100%;
+}
+
+.avatar-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background-color: var(--acantaro-green);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.2rem;
+}
+
+.star-filled {
+  color: var(--acantaro-green);
+  font-size: 1.85rem;
+}
+
+.star-empty {
+  color: #e7e2da;
+  font-size: 1.85rem;
+}
+
+.carousel-arrow-btn {
+  background: none;
+  border: none;
+  color: #a3a3a3;
+  font-size: 2.2rem;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.carousel-arrow-btn:hover {
+  color: var(--acantaro-green);
+}
+
+/* Detalle de propiedad */
+.property-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 0.9rem;
+}
+
+.map-preview {
+  width: 100%;
+  height: 190px;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(63, 94, 66, 0.25);
+}
