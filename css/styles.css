@@ -187,8 +187,8 @@ body {
 
 /* Asesor circular */
 .advisor-ring {
-  width: 280px;
-  height: 280px;
+  width: 780px;
+  height: 480px;
   max-width: 100%;
   border-radius: 50%;
   overflow: hidden;
@@ -262,4 +262,11 @@ body {
   height: 190px;
   border-radius: 0.65rem;
   border: 1px solid rgba(63, 94, 66, 0.25);
+}
+
+.property-card {
+  background-color: var(--acantaro-sage); /* Color exclusivo para las tarjetas de propiedades */
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(63, 94, 66, 0.1);
 }

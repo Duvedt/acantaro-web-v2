@@ -92,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .map(
         (finca) => `
           <div class="col">
-            <article class="panel-cream h-100 d-flex flex-column overflow-hidden">
+            <article class="property-card h-100 d-flex flex-column overflow-hidden">
               <img src="${finca.img}" alt="${finca.titulo}" class="w-100" style="height: 210px; object-fit: cover;">
               <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
                 <div>
