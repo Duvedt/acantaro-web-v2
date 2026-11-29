@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creación del Proyecto | Acantaro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-finca-overlay"></div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-acantaro sticky-top py-2">
+      <div class="container">
+        <a href="index.html" class="navbar-brand d-flex flex-column align-items-center text-decoration-none">
+          <i class="bi bi-house-door-fill brand-logo-icon"></i>
+          <span class="fw-bold text-dark brand-title">Acantaro</span>
+          <span class="text-muted brand-subtitle">Alquiler de fincas vacacionales</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Menú de navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav gap-1 gap-lg-2 align-items-lg-center mt-2 mt-lg-0">
+            <li class="nav-item">
+              <a class="nav-link nav-link-acantaro" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-acantaro" href="propiedades.html">Propiedades</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-acantaro" href="experiencias.html">Experiencias</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-acantaro" href="pqrs.html">PQRs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-acantaro" href="nosotros.html">Nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-acantaro" href="asesoria.html">Asesoría directa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-acantaro active" href="proceso-creacion.html">Proceso creativo</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4 py-md-5">
+    <section>
+      <div class="text-center mb-4 mb-md-5">
+        <h1 class="h2 fw-bold text-acantaro-green mb-2">Demostración de la creación del sitio web</h1>
+        <p class="text-acantaro-green mx-auto" style="max-width: 760px;">
+          Conoce el paso a paso de cómo pasamos del prototipo inicial al desarrollo y despliegue de <strong>Acantaro</strong> utilizando HTML5, CSS3, Bootstrap 5 y JavaScript.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+          <div class="panel-cream p-3 p-md-4">
+            <!-- Contenedor responsivo 16:9 de Bootstrap -->
+            <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow-sm mb-4">
+              <!-- Reemplaza TU_ID_DE_VIDEO por el ID de tu video en YouTube -->
+              <iframe
+                src="https://www.youtube.com/embed/Q5XLhsUbFHQ"
+                title="Demostración de la creación aplicada del proyecto Acantaro"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <div class="row g-3 text-center text-md-start align-items-center pt-2">
+              <div class="col-12 col-md-8">
+                <h2 class="h5 fw-bold text-acantaro-green mb-1">Tecnologías aplicadas</h2>
+                <p class="small text-muted mb-0">
+                  Maquetación semántica en HTML5, estilos personalizados en CSS3, componentes responsivos con Bootstrap 5, filtrado dinámico con JavaScript y despliegue en Vercel.
+                </p>
+              </div>
+              <div class="col-12 col-md-4 text-md-end">
+                <a href="index.html" class="btn btn-terracotta">
+                  <i class="bi bi-house-door me-1"></i> Ir al inicio
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
