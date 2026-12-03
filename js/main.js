@@ -1,4 +1,29 @@
-document.addEventListener("DOMContentLoaded", () => {
+const API_BASE_URL =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3000/api"
+    : "https://TU-BACKEND-EN-PRODUCCION.onrender.com/api";
+
+async function enviarAlBackend(endpoint, payload, redirectUrl = null) {
+  try {
+    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || "Error al guardar en el servidor");
+    if (redirectUrl) {
+      window.location.href = redirectUrl;
+    }
+    return body;
+  } catch (err) {
+    console.error("Error enviando a backend:", err);
+    alert(err.message || "No se pudo enviar la información al servidor.");
+    return null;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
   // Rotación de reseñas en experiencias.html
   const reviewsContainer = document.getElementById("reviewsContainer");
   const prevBtn = document.getElementById("prevReviews");
@@ -67,14 +92,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Catálogo de 12 propiedades con filtrado por URL y mapa interactivo
+  // Catálogo de 12 propiedades con filtrado por URL y mapa interactivo en modal
   const propiedadesGrid = document.getElementById("propiedadesGrid");
   const modalBody = document.getElementById("modalPropiedadBody");
   const modalEl = document.getElementById("detallePropiedadModal");
   const estadoFiltro = document.getElementById("estadoFiltro");
 
   if (propiedadesGrid) {
-    const fincas = [
+    const fincasRespaldo = [
       { id: 1, titulo: "Casa Vacacional Cauca Viejo", municipio: "Parcelación - Cauca Viejo", ciudadKey: "cauca-viejo", temporada: "noviembre", noches: 3, huespedes: 26, disponibilidad: "15–18 Nov", total: "3.300.000", noche: "1.100.000", lat: 5.9158, lon: -75.7364, img: "../img/casa_1.jpeg" },
       { id: 2, titulo: "Finca El Mirador de Jardín", municipio: "Vereda La Herrera - Jardín", ciudadKey: "jardin", temporada: "noviembre", noches: 2, huespedes: 14, disponibilidad: "22–24 Nov", total: "1.800.000", noche: "900.000", lat: 5.5986, lon: -75.8194, img: "../img/casa_2.jpeg" },
       { id: 3, titulo: "Villa del Lago Guatapé", municipio: "Sector El Peñol - Guatapé", ciudadKey: "guatape", temporada: "noviembre", noches: 3, huespedes: 18, disponibilidad: "29 Nov–02 Dic", total: "2.700.000", noche: "900.000", lat: 6.2325, lon: -75.1586, img: "../img/casa_3.jpeg" },
@@ -99,13 +124,28 @@ document.addEventListener("DOMContentLoaded", () => {
       filtroFecha !== "cualquiera" ||
       filtroHuespedes !== "cualquiera";
 
+    let fincas = fincasRespaldo;
+
+    try {
+      const query = params.toString();
+      const apiUrl = query ? `${API_BASE_URL}/fincas?${query}` : `${API_BASE_URL}/fincas`;
+      const res = await fetch(apiUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (Array.isArray(json.data) && json.data.length > 0) {
+        fincas = json.data;
+      }
+    } catch (err) {
+      console.warn("Usando catálogo local de respaldo:", err.message);
+    }
+
     const fincasFiltradas = fincas.filter((finca) => {
       const cumpleUbicacion =
         filtroUbicacion === "todos" || finca.ciudadKey === filtroUbicacion;
       const cumpleFecha =
         filtroFecha === "cualquiera" || finca.temporada === filtroFecha;
       const cumpleHuespedes =
-        filtroHuespedes === "cualquiera" || finca.huespedes >= Number(filtroHuespedes);
+        filtroHuespedes === "cualquiera" || Number(finca.huespedes) >= Number(filtroHuespedes);
 
       return cumpleUbicacion && cumpleFecha && cumpleHuespedes;
     });
@@ -167,12 +207,35 @@ document.addEventListener("DOMContentLoaded", () => {
       const btn = e.target.closest(".btn-ver-detalle");
       if (!btn || !modalBody || !modalEl || typeof bootstrap === "undefined") return;
 
-      const finca = fincas.find((f) => f.id === Number(btn.dataset.id));
+      const idBuscado = Number(btn.dataset.id);
+      const finca = fincas.find((f) => Number(f.id) === idBuscado);
       if (!finca) return;
 
+      const respaldo = fincasRespaldo.find((item) => Number(item.id) === idBuscado);
+
+      const parseCoord = (valor, defecto) => {
+        if (valor === null || valor === undefined || valor === "") return defecto;
+        const limpio = String(valor).trim().replace(",", ".");
+        const num = Number(limpio);
+        return Number.isFinite(num) ? num : defecto;
+      };
+
+      let lat = parseCoord(finca.lat, parseCoord(respaldo?.lat, 6.2442));
+      let lon = parseCoord(finca.lon, parseCoord(respaldo?.lon, -75.5812));
+
+      if (lat < 0 && lon > 0) {
+        const temp = lat;
+        lat = lon;
+        lon = temp;
+      }
+
       const delta = 0.015;
-      const bbox = `${finca.lon - delta}%2C${finca.lat - delta}%2C${finca.lon + delta}%2C${finca.lat + delta}`;
-      const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${finca.lat}%2C${finca.lon}`;
+      const west = (lon - delta).toFixed(6);
+      const south = (lat - delta).toFixed(6);
+      const east = (lon + delta).toFixed(6);
+      const north = (lat + delta).toFixed(6);
+
+      const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${west}%2C${south}%2C${east}%2C${north}&layer=mapnik&marker=${lat.toFixed(6)}%2C${lon.toFixed(6)}`;
 
       modalBody.innerHTML = `
         <div class="row g-4 align-items-stretch">
@@ -194,8 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <iframe
                   title="Mapa de ${finca.titulo}"
                   src="${mapUrl}"
-                  class="map-preview mb-4"
-                  loading="lazy">
+                  class="map-preview mb-4">
                 </iframe>
               </div>
               <div class="d-flex justify-content-between gap-3 pt-2">
@@ -209,6 +271,139 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
       modalInstance.show();
+    });
+  }
+
+  // Formularios conectados al backend
+  const formReserva = document.querySelector("#formReserva, form[data-form='reserva'], form[action*='reserva']");
+  if (formReserva) {
+    formReserva.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(formReserva);
+      const params = new URLSearchParams(window.location.search);
+      await enviarAlBackend(
+        "/reservas",
+        {
+          finca_id: fd.get("finca_id") || params.get("fincaId") || params.get("id") || null,
+          nombre_cliente: (fd.get("nombre_cliente") || fd.get("nombre") || "").trim(),
+          correo: (fd.get("correo") || fd.get("email") || "").trim(),
+          telefono: (fd.get("telefono") || "").trim() || null,
+          fecha_ingreso: (fd.get("fecha_ingreso") || fd.get("fecha") || "").trim() || null,
+          huespedes: fd.get("huespedes") ? Number(fd.get("huespedes")) : null,
+          notas: (fd.get("notas") || fd.get("comentarios") || "").trim() || null
+        },
+        "fin-reserva.html"
+      );
+    });
+  }
+
+  const formPqrs = document.querySelector("#formPqrs, form[data-form='pqrs'], form[action*='pqrs']");
+    if (formPqrs) {
+      formPqrs.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(formPqrs);
+
+        const tipo_documento = (
+          fd.get("tipo_documento") ||
+          fd.get("tipoDocumento") ||
+          ""
+        ).trim();
+
+        const numero_documento = (
+          fd.get("numero_documento") ||
+          fd.get("numeroDocumento") ||
+          fd.get("documento") ||
+          ""
+        ).trim();
+
+        const numero_contacto = (
+          fd.get("numero_contacto") ||
+          fd.get("numeroContacto") ||
+          fd.get("telefono") ||
+          fd.get("contacto") ||
+          ""
+        ).trim();
+
+        const comentario_opinion = (
+          fd.get("comentario_opinion") ||
+          fd.get("comentarioOpinion") ||
+          fd.get("comentario") ||
+          fd.get("opinion") ||
+          fd.get("mensaje") ||
+          ""
+        ).trim();
+
+        await enviarAlBackend(
+          "/pqrs",
+          {
+            tipo_documento,
+            numero_documento,
+            numero_contacto,
+            comentario_opinion
+          },
+          "pqrs-respuesta.html"
+        );
+    });
+}
+
+  const formAsesoria = document.querySelector("#formAsesoria, form[data-form='asesoria'], form[action*='asesoria']");
+  if (formAsesoria) {
+    formAsesoria.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(formAsesoria);
+
+      const nombre_completo = (
+        fd.get("nombre_completo") ||
+        fd.get("nombre") ||
+        ""
+      ).trim();
+
+      const telefono_whatsapp = (
+        fd.get("telefono_whatsapp") ||
+        fd.get("telefono") ||
+        fd.get("whatsapp") ||
+        ""
+      ).trim();
+
+      const huespedesRaw = fd.get("numero_huespedes") || fd.get("huespedes") || "";
+      const numero_huespedes =
+        huespedesRaw !== "" && Number.isFinite(Number(huespedesRaw))
+          ? Number(huespedesRaw)
+          : null;
+
+      const municipio_preferido = (
+        fd.get("municipio_preferido") ||
+        fd.get("municipio") ||
+        fd.get("destino") ||
+        fd.get("ubicacion") ||
+        ""
+      ).trim() || null;
+
+      const presupuesto_noche = (
+        fd.get("presupuesto_noche") ||
+        fd.get("presupuesto") ||
+        ""
+      ).trim() || null;
+
+      const notas_requerimientos = (
+        fd.get("notas_requerimientos") ||
+        fd.get("notas") ||
+        fd.get("comentarios") ||
+        ""
+      ).trim() || null;
+
+      await enviarAlBackend(
+        "/asesorias",
+        {
+          nombre_completo,
+          telefono_whatsapp,
+          numero_huespedes,
+          municipio_preferido,
+          presupuesto_noche,
+          notas_requerimientos
+        },
+        "asesoria-respuesta.html"
+      );
     });
   }
 });
