@@ -276,26 +276,69 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Formularios conectados al backend
   const formReserva = document.querySelector("#formReserva, form[data-form='reserva'], form[action*='reserva']");
-  if (formReserva) {
-    formReserva.addEventListener("submit", async (e) => {
+    if (formReserva) {
+      formReserva.addEventListener("submit", async (e) => {
       e.preventDefault();
       const fd = new FormData(formReserva);
       const params = new URLSearchParams(window.location.search);
+
+      const nombre_completo = (
+        fd.get("nombre_completo") ||
+        fd.get("nombre_cliente") ||
+        fd.get("nombre") ||
+        ""
+      ).trim();
+
+      const telefono_whatsapp = (
+        fd.get("telefono_whatsapp") ||
+        fd.get("telefono") ||
+        fd.get("whatsapp") ||
+        ""
+      ).trim();
+
+      const metodo_pago = (
+        fd.get("metodo_pago") ||
+        fd.get("metodoPago") ||
+        fd.get("pago") ||
+        ""
+      ).trim() || null;
+
+      const fecha_inicio = (
+        fd.get("fecha_inicio") ||
+        fd.get("fechaInicio") ||
+        fd.get("fecha_ingreso") ||
+        ""
+      ).trim() || null;
+
+      const fecha_fin = (
+        fd.get("fecha_fin") ||
+        fd.get("fechaFin") ||
+        fd.get("fecha_salida") ||
+        ""
+      ).trim() || null;
+
+      const notas_requerimientos = (
+        fd.get("notas_requerimientos") ||
+        fd.get("notas") ||
+        fd.get("comentarios") ||
+        ""
+      ).trim() || null;
+
       await enviarAlBackend(
         "/reservas",
         {
           finca_id: fd.get("finca_id") || params.get("fincaId") || params.get("id") || null,
-          nombre_cliente: (fd.get("nombre_cliente") || fd.get("nombre") || "").trim(),
-          correo: (fd.get("correo") || fd.get("email") || "").trim(),
-          telefono: (fd.get("telefono") || "").trim() || null,
-          fecha_ingreso: (fd.get("fecha_ingreso") || fd.get("fecha") || "").trim() || null,
-          huespedes: fd.get("huespedes") ? Number(fd.get("huespedes")) : null,
-          notas: (fd.get("notas") || fd.get("comentarios") || "").trim() || null
+          nombre_completo,
+          telefono_whatsapp,
+          metodo_pago,
+          fecha_inicio,
+          fecha_fin,
+          notas_requerimientos
         },
         "fin-reserva.html"
       );
     });
-  }
+}
 
   const formPqrs = document.querySelector("#formPqrs, form[data-form='pqrs'], form[action*='pqrs']");
     if (formPqrs) {
