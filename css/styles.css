@@ -270,3 +270,33 @@ body {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(63, 94, 66, 0.1);
 }
+
+/* Pestañas del portal admin */
+#adminTabs .nav-link {
+  color: #2f4f3e;
+  background-color: rgba(255, 250, 240, 0.85);
+  border: 1px solid rgba(47, 79, 62, 0.25);
+  border-radius: 10px;
+}
+
+#adminTabs .nav-link:hover {
+  color: #1f362a;
+  background-color: rgba(235, 224, 205, 0.95);
+}
+
+#adminTabs .nav-link.active {
+  color: #ffffff;
+  background-color: #2f4f3e; /* o el color terracota/verde de tu marca */
+  border-color: #2f4f3e;
+}
+
+/* Consistencia del menú superior en todas las vistas */
+.navbar-acantaro .navbar-brand {
+  flex-shrink: 0;
+}
+
+.navbar-acantaro .nav-link-acantaro,
+#authNavContainer .btn,
+#authNavContainer span {
+  white-space: nowrap;
+}
