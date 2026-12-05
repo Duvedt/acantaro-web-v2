@@ -4,6 +4,28 @@ const API_BASE_URL =
     : "https://acantaro-backend.onrender.com/api";
 
 // ==========================================
+// UTILIDADES DE FORMATO MONEDA COP
+// ==========================================
+function parsePrecioCOP(valor) {
+  if (valor === null || valor === undefined || valor === "") return null;
+  const limpio = String(valor).replace(/\./g, "").replace(/[^\d-]/g, "").trim();
+  if (!limpio) return null;
+  const num = Number(limpio);
+  return Number.isFinite(num) ? num : null;
+}
+
+function formatMilesCOP(valor) {
+  const num = parsePrecioCOP(valor);
+  if (num === null) return "";
+  return num.toLocaleString("es-CO", { maximumFractionDigits: 0 });
+}
+
+function formatPrecioNocheCOP(valor) {
+  const formatted = formatMilesCOP(valor);
+  return formatted ? `$${formatted} COP` : "$0 COP";
+}
+
+// ==========================================
 // GESTIÓN DE SESIÓN Y AUTENTICACIÓN (JWT)
 // ==========================================
 function getAuthToken() {
@@ -183,6 +205,16 @@ async function initAdminPortal() {
 
   let fincasCache = [];
 
+  // Formateo automático con separador de miles mientras se escribe en los precios
+  ["fincaNoche", "fincaTotal"].forEach((id) => {
+    const inputEl = document.getElementById(id);
+    if (!inputEl || inputEl.dataset.priceBound) return;
+    inputEl.dataset.priceBound = "true";
+    inputEl.addEventListener("input", (e) => {
+      e.target.value = formatMilesCOP(e.target.value);
+    });
+  });
+
   function resetFormFinca() {
     formFinca?.reset();
     const editIdEl = document.getElementById("fincaEditId");
@@ -354,8 +386,8 @@ async function initAdminPortal() {
         noches: document.getElementById("fincaNoches")?.value,
         huespedes: document.getElementById("fincaHuespedes")?.value,
         disponibilidad: document.getElementById("fincaDisponibilidad")?.value.trim(),
-        noche: document.getElementById("fincaNoche")?.value,
-        total: document.getElementById("fincaTotal")?.value,
+        noche: parsePrecioCOP(document.getElementById("fincaNoche")?.value),
+        total: parsePrecioCOP(document.getElementById("fincaTotal")?.value),
         lat: document.getElementById("fincaLat")?.value,
         lon: document.getElementById("fincaLon")?.value,
         img: document.getElementById("fincaImg")?.value.trim()
@@ -396,8 +428,8 @@ async function initAdminPortal() {
         document.getElementById("fincaNoches").value = finca.noches ?? 1;
         document.getElementById("fincaHuespedes").value = finca.huespedes ?? 2;
         document.getElementById("fincaDisponibilidad").value = finca.disponibilidad || "";
-        document.getElementById("fincaNoche").value = finca.noche ?? "";
-        document.getElementById("fincaTotal").value = finca.total ?? "";
+        document.getElementById("fincaNoche").value = formatMilesCOP(finca.noche);
+        document.getElementById("fincaTotal").value = formatMilesCOP(finca.total);
         document.getElementById("fincaLat").value = finca.lat ?? "";
         document.getElementById("fincaLon").value = finca.lon ?? "";
         document.getElementById("fincaImg").value = finca.img || "";
@@ -695,7 +727,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <h2 class="h5 fw-bold text-dark mb-1">${finca.titulo}</h2>
                     <p class="text-muted small mb-2"><i class="bi bi-geo-alt-fill text-acantaro-green"></i> ${finca.municipio}</p>
                     <p class="small text-dark mb-2">${finca.noches} noches · ${finca.huespedes} huéspedes · ${finca.disponibilidad}</p>
-                    <p class="fs-5 fw-bold text-acantaro-green mb-0">$${finca.noche} COP <span class="fs-6 fw-normal text-muted">/ noche</span></p>
+                    <p class="fs-5 fw-bold text-acantaro-green mb-0">${formatPrecioNocheCOP(finca.noche)} <span class="fs-6 fw-normal text-muted">/ noche</span></p>
                   </div>
                   <div class="d-flex gap-2 mt-3 pt-2 border-top">
                     <button type="button" class="btn btn-soft-peach flex-fill btn-ver-detalle" data-id="${finca.id}">
@@ -760,8 +792,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <p class="mb-1 fs-5 text-dark">${finca.noches} noches &nbsp; ${finca.huespedes} huéspedes</p>
                 <p class="mb-2 fs-5 text-dark">Disponibilidad ${finca.disponibilidad}</p>
                 <hr class="border-top border-2 border-dashed border-secondary my-3" />
-                <p class="mb-1 fs-4 fw-medium text-dark">${finca.total} COP</p>
-                <p class="mb-1 fs-5 text-dark">${finca.noche} / noche</p>
+                <p class="mb-1 fs-4 fw-medium text-dark">${formatMilesCOP(finca.total)} COP</p>
+                <p class="mb-1 fs-5 text-dark">${formatMilesCOP(finca.noche)} / noche</p>
                 <p class="mb-3 fs-5 text-secondary">Cancelación gratuita</p>
                 <p class="fw-semibold text-dark mb-2">Ubicación:</p>
                 <iframe
